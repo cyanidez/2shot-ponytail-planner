@@ -1,6 +1,5 @@
-/* Children's Day 2027: reuses the oc9-* styles, with only the differences here */
+/* Children's Day 2027: reuses the oc9-* layout, with a light theme on top */
 
-.cd27-app .oc9-header { background: linear-gradient(135deg, #4a2a6b 0%, #0a4a42 100%); }
 .cd27-app .oc9-logo-badge { background: linear-gradient(135deg, #d48fd0, #7c3aed); }
 .cd27-app .oc9-activity-block { border-top: 3px solid var(--act-color); }
 .cd27-app .oc9-activity-title { flex-wrap: wrap; }
@@ -9,18 +8,133 @@
 .cd27-app .oc9-act-filter-label { max-width: 90px; }
 .cd27-app .oc9-tl-act-name { white-space: normal; }
 .cd27-app .oc9-tl-member { padding: 6px 5px; }
-.cd27-app .oc9-footer { color: #8888b0; }
 
-.cd27-round { display: block; font-size: 12px; font-weight: 700; color: #f0f0ff; }
-.cd27-time { display: block; font-size: 10px; font-weight: 400; color: #9898c0; }
+.cd27-round { display: block; font-size: 12px; font-weight: 700; color: var(--cd-text); }
+.cd27-time { display: block; font-size: 10px; font-weight: 400; color: var(--cd-muted); }
 
 .cd27-notice {
   font-size: 12px;
   line-height: 1.6;
-  color: #ffb4b4;
-  background: #ff444414;
-  border: 1px solid #ff444430;
+  color: #a81414;
+  background: #fff0f0;
+  border: 1px solid #f5c6c6;
   border-radius: 10px;
   padding: 8px 12px;
   margin-bottom: 14px;
 }
+
+/* ── Light theme ── */
+.cd27-app {
+  --cd-page: #f8f4fc;
+  --cd-surface: #ffffff;
+  --cd-subtle: #f5effb;
+  --cd-hover: #ede3f8;
+  --cd-border: #e2d6ee;
+  --cd-text: #2b2140;
+  --cd-muted: #665d7a;
+  --cd-accent: #6d28d9;
+  --cd-accent-bg: #ebdfff;
+  background: var(--cd-page);
+  color: var(--cd-text);
+  color-scheme: light;
+}
+body:has(.cd27-app) { background: #f8f4fc; }
+
+/* Surfaces */
+.cd27-app :is(.oc9-tabs, .oc9-footer, .oc9-mode-btn, .oc9-filter-toggle, .oc9-filter-modal, .oc9-modal,
+  .oc9-search-input, .oc9-ms-search, .oc9-cnt-input, .oc9-member-chip, .oc9-date-tab, .oc9-act-filter-btn,
+  .oc9-activity-block, .oc9-clock-bar, .oc9-happening-slot, .oc9-happening-card, .oc9-total-item,
+  .oc9-summary-day, .oc9-ms-card) {
+  background: var(--cd-surface);
+  border-color: var(--cd-border);
+}
+.cd27-app :is(.oc9-activity-header, .oc9-modal-header, .oc9-ms-card-header, .oc9-filter-action-btn,
+  .oc9-cnt-btn, .oc9-btn-cancel, .oc9-ticket-badge, .oc9-station-chip, .oc9-ms-slot-row, .oc9-summary-act-row) {
+  background: var(--cd-subtle);
+}
+.cd27-app :is(.oc9-activity-header, .oc9-modal-header, .oc9-filter-action-btn, .oc9-cnt-btn, .oc9-btn-cancel,
+  .oc9-station-chip, .oc9-filter-modal-search, .oc9-filter-modal-actions, .oc9-modal-footer,
+  .oc9-happening-all-acts, .oc9-summary-slot-group, .oc9-mb-row, .oc9-tl-td-time, .oc9-tl-td-cell) {
+  border-color: var(--cd-border);
+}
+.cd27-app .oc9-schedule-table td { border-bottom-color: var(--cd-border); }
+.cd27-app :is(.oc9-activity-block, .oc9-ms-card, .oc9-summary-day, .oc9-total-item) { box-shadow: 0 1px 4px #5b2a8614; }
+.cd27-app .oc9-activity-block { border-top-color: var(--act-color); }
+.cd27-app .oc9-overlay { background: #2b214080; }
+.cd27-app :is(.oc9-member-photo img, .oc9-modal-photo img) { border-color: var(--cd-border); }
+.cd27-app .oc9-act-filter-bar { scrollbar-color: #cdbce0 transparent; }
+
+/* Text */
+.cd27-app :is(.oc9-event-name, .oc9-activity-name, .oc9-search-input, .oc9-ms-search, .oc9-cnt-btn,
+  .oc9-cnt-input, .oc9-btn-cancel, .oc9-confirm-modal p, .oc9-modal-act, .oc9-slot-time, .oc9-ms-slot-act) {
+  color: var(--cd-text);
+}
+.cd27-app :is(.oc9-event-sub, .oc9-tab, .oc9-footer, .oc9-mode-btn, .oc9-filter-toggle, .oc9-filter-action-btn,
+  .oc9-filter-group-label, .oc9-member-chip, .oc9-filter-count, .oc9-date-tab, .oc9-date-section-num,
+  .oc9-act-filter-label, .oc9-activity-name-en, .oc9-ticket-badge, .oc9-collapse-icon, .oc9-activity-desc,
+  .oc9-modal-close, .oc9-modal-slot, .oc9-clock-label, .oc9-happening-empty, .oc9-empty-sub, .oc9-no-plan,
+  .oc9-happening-meta, .oc9-happening-all-title, .oc9-summary-empty, .oc9-total-label, .oc9-summary-slot-time,
+  .oc9-mb-group, .oc9-ms-gen, .oc9-ms-empty) {
+  color: var(--cd-muted);
+}
+.cd27-app :is(.oc9-search-input, .oc9-ms-search)::placeholder { color: var(--cd-muted); }
+.cd27-app :is(.oc9-footer-ticker, .oc9-planned-badge, .oc9-modal-price, .oc9-clock, .oc9-happening-count,
+  .oc9-total-value, .oc9-summary-chip-count, .oc9-mb-tickets, .oc9-tl-hint, .oc9-download-btn) {
+  color: var(--cd-accent);
+}
+.cd27-app :is(.oc9-planned-badge, .oc9-tl-hint, .oc9-download-btn) { background: var(--cd-accent-bg); }
+.cd27-app :is(.oc9-clear-btn, .oc9-btn-remove) { background: #fff0f0; border-color: #f0b4b4; color: #b42323; }
+.cd27-app :is(.oc9-btn-danger, .oc9-live-badge) { background: #d32626; }
+
+/* Hover */
+.cd27-app .oc9-tab:hover:not(.active) { color: var(--cd-text); }
+.cd27-app :is(.oc9-mode-btn, .oc9-act-filter-btn, .oc9-date-tab, .oc9-member-chip):hover:not(.active, .selected) {
+  background: var(--cd-subtle);
+  border-color: #c9b3e0;
+  color: var(--cd-text);
+}
+.cd27-app :is(.oc9-activity-header, .oc9-ms-card-header, .oc9-filter-action-btn, .oc9-cnt-btn, .oc9-ms-slot-row,
+  .oc9-member-cell, .oc9-tl-member):hover { background: var(--cd-hover); }
+.cd27-app .oc9-filter-toggle:hover { border-color: #c9b3e0; color: var(--cd-text); }
+.cd27-app .oc9-download-btn:hover:not(:disabled) { background: #dfccff; }
+.cd27-app .oc9-clear-btn:hover { background: #ffe0e0; }
+
+/* Selected and planned */
+.cd27-app .oc9-tab.active { color: var(--cd-accent); }
+.cd27-app :is(.oc9-mode-btn, .oc9-filter-toggle).active {
+  background: var(--cd-accent-bg);
+  border-color: var(--cd-accent);
+  color: var(--cd-accent);
+}
+.cd27-app .oc9-date-tab.active { background: color-mix(in srgb, var(--dc) 12%, #fff); border-color: var(--dc); color: var(--dc); }
+.cd27-app .oc9-act-filter-btn.active {
+  background: color-mix(in srgb, var(--act-fc, #6d28d9) 10%, #fff);
+  border-color: var(--act-fc, #6d28d9);
+}
+.cd27-app .oc9-act-filter-btn.active .oc9-act-filter-label { color: var(--act-fc, #6d28d9); }
+.cd27-app .oc9-member-chip.selected { background: color-mix(in srgb, var(--mc) 10%, #fff); border-color: var(--mc); color: var(--mc); }
+.cd27-app .oc9-member-cell.planned { background: color-mix(in srgb, var(--mc) 10%, #fff); }
+.cd27-app .oc9-tl-member.planned { background: color-mix(in srgb, var(--mc) 12%, #fff); }
+.cd27-app .oc9-tl-badge { background: none; }
+.cd27-app .oc9-ms-slot-row { border-left-color: var(--act-color); }
+.cd27-app .oc9-ms-slot-row.planned { background: color-mix(in srgb, var(--mc) 10%, #fff); border-left-color: var(--mc); }
+.cd27-app .oc9-station-chip.planned { background: #fff; border-color: var(--cd-accent); }
+.cd27-app .oc9-summary-member-chip { background: color-mix(in srgb, var(--mc) 8%, #fff); }
+.cd27-app .oc9-date-section-header { background: color-mix(in srgb, var(--dc) 10%, #fff); }
+.cd27-app .oc9-summary-day-header { background: color-mix(in srgb, var(--dc, #6d28d9) 10%, #fff); color: var(--dc, #6d28d9); }
+
+/* Timeline table: sticky cells need opaque backgrounds */
+.cd27-app .oc9-tl-th-time { background: var(--cd-page); }
+.cd27-app .oc9-tl-table tbody tr:nth-child(odd) :is(.oc9-tl-td-time, .oc9-tl-td-cell) { background: var(--cd-surface); }
+.cd27-app .oc9-tl-table tbody tr:nth-child(even) :is(.oc9-tl-td-time, .oc9-tl-td-cell) { background: var(--cd-subtle); }
+
+/* Header and project switcher */
+.cd27-app .oc9-header { background: linear-gradient(135deg, #f0dcf5 0%, #d9f1ea 100%); border-bottom-color: var(--cd-border); }
+.cd27-app .ps-trigger { background: #ffffffb3; border-color: #cdb4e0; color: var(--cd-text); }
+.cd27-app :is(.ps-trigger:hover, .ps-trigger--open) { background: #fff; border-color: var(--cd-accent); box-shadow: none; }
+.cd27-app .ps-chevron { color: var(--cd-muted); }
+.cd27-app .ps-menu { background: #fff; border-color: var(--cd-border); box-shadow: 0 8px 32px #2b214033; }
+.cd27-app .ps-item { color: var(--cd-text); }
+.cd27-app .ps-item:hover { background: var(--cd-subtle); }
+.cd27-app .ps-item--active { background: var(--cd-accent-bg); }
+.cd27-app .ps-check { color: var(--cd-accent); }

@@ -186,7 +186,7 @@ function PlannerView({ plan, isVisible, onSelect, filterCount, onOpenFilter }) {
           {mode === 'activity' && (
             <button
               className={`oc9-date-tab ${activeDate === 'all' ? 'active' : ''}`}
-              style={{ '--dc': '#a78bfa' }}
+              style={{ '--dc': '#6d28d9' }}
               onClick={() => setActiveDate('all')}
             >
               <span className="oc9-date-day">ALL</span>
@@ -640,16 +640,16 @@ const groupByDateAndRound = (entries) => eventDates
 
 function renderSummaryImage(entries, totals) {
   const lines = [
-    { text: eventName, size: 20, bold: true, color: '#fff' },
-    { text: `${eventSubtitle} · Jan 8 – 10, 2027`, size: 12, color: '#9898c0' },
-    { text: formatTotals(totals), size: 13, bold: true, color: '#a78bfa' },
+    { text: eventName, size: 20, bold: true, color: '#2b2140' },
+    { text: `${eventSubtitle} · Jan 8 – 10, 2027`, size: 12, color: '#665d7a' },
+    { text: formatTotals(totals), size: 13, bold: true, color: '#6d28d9' },
   ];
   groupByDateAndRound(entries).forEach(day => {
     lines.push({ text: `${getDayName(day.date)}  ${formatShortDate(day.date)}`, size: 15, bold: true, color: getDateColor(day.date), gap: 12 });
     day.rounds.forEach(({ round, entries: items }) => {
-      lines.push({ text: `รอบ ${round.round}  ${formatRoundTime(round)}`, size: 11, color: '#9898c0', x: 10, gap: 4 });
+      lines.push({ text: `รอบ ${round.round}  ${formatRoundTime(round)}`, size: 11, color: '#665d7a', x: 10, gap: 4 });
       items.forEach(e => lines.push({
-        text: `${e.activity.emoji} ${e.activity.name} — ${e.member.name} ×${e.count}`, size: 13, color: '#e8e8fa', x: 20,
+        text: `${e.activity.emoji} ${e.activity.name} — ${e.member.name} ×${e.count}`, size: 13, color: '#2b2140', x: 20,
       }));
     });
   });
@@ -663,7 +663,7 @@ function renderSummaryImage(entries, totals) {
   canvas.height = (pad * 2 + lines.reduce((h, l) => h + lineHeight(l), 0)) * scale;
   const ctx = canvas.getContext('2d');
   ctx.scale(scale, scale);
-  ctx.fillStyle = '#0d0d12';
+  ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   let y = pad;
   lines.forEach(l => {

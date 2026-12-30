@@ -1,8 +1,25 @@
 import config from './childrensday2027-config.json';
 
-export const {
-  eventName, eventSubtitle, location, eventDates, rounds, members, activities, schedule,
-} = config;
+export const { eventName, eventSubtitle, location, eventDates, rounds, schedule } = config;
+
+// Darken a hex color, keeping its hue, until it is readable as text on the light theme
+const MIN_CONTRAST = 5.5; // against white, leaving headroom for tinted backgrounds
+const contrastOnWhite = (rgb) => {
+  const [r, g, b] = rgb.map(v => {
+    const c = v / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
+};
+const toReadable = (hex) => {
+  let rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  while (contrastOnWhite(rgb) < MIN_CONTRAST) rgb = rgb.map(v => Math.floor(v * 0.97));
+  return `#${rgb.map(v => v.toString(16).padStart(2, '0')).join('')}`;
+};
+const withReadableColor = (item) => ({ ...item, color: toReadable(item.color) });
+
+export const members = config.members.map(withReadableColor);
+export const activities = config.activities.map(withReadableColor);
 
 export const getMemberById = (id) => members.find(m => m.id === id);
 export const getActivityById = (id) => activities.find(a => a.id === id);
@@ -24,7 +41,7 @@ export const getDayName = (dateStr) =>
 
 // Day colors follow the official schedule posters
 export const getDateColor = (dateStr) =>
-  ({ FRI: '#22b8e6', SAT: '#c65cff', SUN: '#ff5c5c' })[getDayName(dateStr)];
+  ({ FRI: '#00699a', SAT: '#9400c0', SUN: '#b80000' })[getDayName(dateStr)];
 
 export const formatRoundTime = (r) => `${r.start} - ${r.end}`;
 
