@@ -4,7 +4,7 @@ import {
   eventName, eventSubtitle, location, eventDates, rounds, members, activities,
   getMemberById, getActivityById, getMemberImageUrl, getSlotMembers,
   formatShortDate, getDayName, getDateColor, formatRoundTime, toMinutes,
-  getCostLabel, planKey, getPlanEntries, getTotals,
+  getCostLabel, formatPrice, PRICE_NOTES, planKey, getPlanEntries, getTotals,
 } from './data/childrensday2027-data';
 import '../oncloud9/oncloud9.css';
 import './childrensday2027.css';
@@ -17,8 +17,8 @@ const load = (key, fallback) => {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
 };
 
-const formatTotals = ({ count, ticket, coupon }) =>
-  `รวม ${count} ครั้ง · 🎫 ${ticket} tickets · 🎟️ ${coupon} coupons`;
+const formatTotals = (totals) =>
+  `${formatPrice(totals)} · ${totals.count} ครั้ง · 🎫 ${totals.ticket} tickets · 🎟️ ${totals.coupon} coupons`;
 
 export default function ChildrensDay2027App() {
   const [activeTab, setActiveTab] = useState('planner');
@@ -439,7 +439,9 @@ function SelectionModal({ selection, current, onSave, onClose }) {
               {getDayName(selection.date)} {formatShortDate(selection.date)} · รอบ {round.round} · {formatRoundTime(round)}
             </div>
             <div className="oc9-modal-slot">ปิดรับแถว {round.close}</div>
-            {costLabel && <div className="oc9-modal-price">{costLabel}/ครั้ง</div>}
+            <div className="oc9-modal-price">
+              {[costLabel, activity.price > 0 && formatPrice(activity)].filter(Boolean).join(' · ')} /ครั้ง
+            </div>
           </div>
           <div className="oc9-counter">
             <button className="oc9-cnt-btn" aria-label="ลด" onClick={() => setCount(c => Math.max(0, c - 1))}>−</button>
@@ -645,7 +647,7 @@ function renderSummaryImage(entries, totals) {
     { text: formatTotals(totals), size: 13, bold: true, color: '#6d28d9' },
   ];
   groupByDateAndRound(entries).forEach(day => {
-    lines.push({ text: `${getDayName(day.date)}  ${formatShortDate(day.date)}`, size: 15, bold: true, color: getDateColor(day.date), gap: 12 });
+    lines.push({ text: `${getDayName(day.date)}  ${formatShortDate(day.date)}  ·  ${formatPrice(getTotals(day.rounds.flatMap(g => g.entries)))}`, size: 15, bold: true, color: getDateColor(day.date), gap: 12 });
     day.rounds.forEach(({ round, entries: items }) => {
       lines.push({ text: `รอบ ${round.round}  ${formatRoundTime(round)}`, size: 11, color: '#665d7a', x: 10, gap: 4 });
       items.forEach(e => lines.push({
@@ -653,6 +655,8 @@ function renderSummaryImage(entries, totals) {
       }));
     });
   });
+
+  PRICE_NOTES.forEach((note, i) => lines.push({ text: `* ${note}`, size: 10, color: '#665d7a', gap: i === 0 ? 14 : 0 }));
 
   const scale = 2;
   const width = 390;
@@ -717,7 +721,7 @@ function SummaryView({ entries, totals }) {
       )}
 
       <div className="oc9-summary-totals">
-        {[['ทั้งหมด', `${totals.count} ครั้ง`], ['Tickets', `🎫 ${totals.ticket}`], ['Coupons', `🎟️ ${totals.coupon}`]].map(([label, value]) => (
+        {[['ราคารวม (ประมาณ)', formatPrice(totals)], ['ทั้งหมด', `${totals.count} ครั้ง`], ['Tickets', `🎫 ${totals.ticket}`], ['Coupons', `🎟️ ${totals.coupon}`]].map(([label, value]) => (
           <div key={label} className="oc9-total-item">
             <span className="oc9-total-label">{label}</span>
             <span className="oc9-total-value">{value}</span>
@@ -725,10 +729,16 @@ function SummaryView({ entries, totals }) {
         ))}
       </div>
 
+      <div className="cd27-price-note">
+        <strong>หมายเหตุเรื่องราคา</strong>
+        <ul>{PRICE_NOTES.map(note => <li key={note}>{note}</li>)}</ul>
+      </div>
+
       {groupByDateAndRound(entries).map(day => (
         <div key={day.date} className="oc9-summary-day">
           <div className="oc9-summary-day-header" style={{ '--dc': getDateColor(day.date) }}>
             <span>{getDayName(day.date)} · {formatShortDate(day.date)}</span>
+            <span className="oc9-day-cost">{formatPrice(getTotals(day.rounds.flatMap(g => g.entries)))}</span>
           </div>
           {day.rounds.map(({ round, entries: items }) => (
             <div key={round.round} className="oc9-summary-slot-group">
@@ -755,7 +765,7 @@ function SummaryView({ entries, totals }) {
 
       <div className="oc9-summary-day">
         <div className="oc9-summary-day-header"><span>สรุปต่อเมมเบอร์</span></div>
-        {byMember.map(({ member, count, ticket, coupon }) => (
+        {byMember.map(({ member, count, ticket, coupon, price, priceFrom }) => (
           <div key={member.id} className="oc9-mb-row oc9-mb-row-header" style={{ '--mc': member.color, cursor: 'default' }}>
             <div className="oc9-mb-row-left">
               <div className="oc9-ms-photo"><MemberAvatar member={member} /></div>
@@ -764,6 +774,7 @@ function SummaryView({ entries, totals }) {
             <div className="oc9-mb-row-right">
               <span className="oc9-mb-group">🎫 {ticket} · 🎟️ {coupon}</span>
               <span className="oc9-mb-tickets">×{count}</span>
+              <span className="oc9-mb-cost">{formatPrice({ price, priceFrom })}</span>
             </div>
           </div>
         ))}

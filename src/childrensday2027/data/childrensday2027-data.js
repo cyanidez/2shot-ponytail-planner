@@ -53,6 +53,17 @@ export const toMinutes = (time) => {
 const COST_LABELS = { ticket: '1 Ticket', coupon: '1 Coupon' };
 export const getCostLabel = (activity) => COST_LABELS[activity.cost] || null;
 
+// "+" marks a starting price: the real cost depends on what is bought
+export const formatPrice = ({ price, priceFrom }) => `฿${price.toLocaleString('en-US')}${priceFrom ? '+' : ''}`;
+
+export const PRICE_NOTES = [
+  'ราคารวมเป็นการประมาณขั้นต่ำ เครื่องหมาย + คือราคาเริ่มต้น จ่ายจริงอาจสูงกว่านี้',
+  ...activities.map(a => {
+    if (a.cost === 'coupon') return `${a.name}: ไม่คิดเงินเพิ่ม ใช้คูปองจาก Merchandise`;
+    return `${a.name}: ${a.priceFrom ? 'เริ่มต้น ' : ''}${a.price} บาท/ครั้ง`;
+  }),
+];
+
 // plan key: activityId|date|round|memberId
 export const planKey = (actId, date, round, memberId) => `${actId}|${date}|${round}|${memberId}`;
 
@@ -78,5 +89,7 @@ export const getPlanEntries = (plan) =>
 export const getTotals = (entries) => entries.reduce((t, e) => {
   t.count += e.count;
   if (e.activity.cost) t[e.activity.cost] += e.count;
+  t.price += e.activity.price * e.count;
+  t.priceFrom ||= Boolean(e.activity.priceFrom);
   return t;
-}, { count: 0, ticket: 0, coupon: 0 });
+}, { count: 0, ticket: 0, coupon: 0, price: 0, priceFrom: false });

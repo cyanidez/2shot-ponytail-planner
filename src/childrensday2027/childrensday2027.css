@@ -30,6 +30,19 @@
   margin-bottom: 14px;
 }
 
+.cd27-price-note {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--cd-muted);
+  background: #fff8e1;
+  border: 1px solid #ecd9a0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+.cd27-price-note strong { color: var(--cd-text); }
+.cd27-price-note ul { padding-left: 18px; }
+
 /* ── Light theme ── */
 .cd27-app {
   --cd-page: #f8f4fc;
@@ -145,3 +158,4 @@ body:has(.cd27-app) { background: #f8f4fc; }
 .cd27-app .ps-item:hover { background: var(--cd-subtle); }
 .cd27-app .ps-item--active { background: var(--cd-accent-bg); }
 .cd27-app .ps-check { color: var(--cd-accent); }
+.cd27-app :is(.oc9-day-cost, .oc9-mb-cost) { color: #0b6b45; font-weight: 700; }
