@@ -50,6 +50,16 @@ export const toMinutes = (time) => {
   return h * 60 + m;
 };
 
+// Tickets and coupons are totalled only from the activities that use them
+export const getPassTotals = (entries) => [
+  { cost: 'ticket', label: 'Tickets', emoji: '🎫' },
+  { cost: 'coupon', label: 'Coupons', emoji: '🎟️' },
+].map(pass => ({
+  ...pass,
+  activityNames: activities.filter(a => a.cost === pass.cost).map(a => a.name),
+  ...getTotals(entries.filter(e => e.activity.cost === pass.cost)),
+}));
+
 const COST_LABELS = { ticket: '1 Ticket', coupon: '1 Coupon' };
 export const getCostLabel = (activity) => COST_LABELS[activity.cost] || null;
 

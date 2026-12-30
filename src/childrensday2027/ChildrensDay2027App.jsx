@@ -4,7 +4,7 @@ import {
   eventName, eventSubtitle, location, eventDates, rounds, members, activities,
   getMemberById, getActivityById, getMemberImageUrl, getSlotMembers,
   formatShortDate, getDayName, getDateColor, formatRoundTime, toMinutes,
-  getCostLabel, formatPrice, PRICE_NOTES, planKey, getPlanEntries, getTotals,
+  getCostLabel, formatPrice, PRICE_NOTES, planKey, getPlanEntries, getTotals, getPassTotals,
 } from './data/childrensday2027-data';
 import '../oncloud9/oncloud9.css';
 import './childrensday2027.css';
@@ -644,7 +644,10 @@ function renderSummaryImage(entries, totals) {
   const lines = [
     { text: eventName, size: 20, bold: true, color: '#2b2140' },
     { text: `${eventSubtitle} · Jan 8 – 10, 2027`, size: 12, color: '#665d7a' },
-    { text: formatTotals(totals), size: 13, bold: true, color: '#6d28d9' },
+    { text: `รวม ${formatPrice(totals)} · ${totals.count} ครั้ง`, size: 14, bold: true, color: '#6d28d9' },
+    ...getPassTotals(entries).map(p => ({
+      text: `${p.emoji} ${p.label} ${p.count} ใบ · ${formatPrice(p)}  (${p.activityNames.join(' + ')})`, size: 11, color: '#2b2140',
+    })),
   ];
   groupByDateAndRound(entries).forEach(day => {
     lines.push({ text: `${getDayName(day.date)}  ${formatShortDate(day.date)}  ·  ${formatPrice(getTotals(day.rounds.flatMap(g => g.entries)))}`, size: 15, bold: true, color: getDateColor(day.date), gap: 12 });
@@ -721,10 +724,18 @@ function SummaryView({ entries, totals }) {
       )}
 
       <div className="oc9-summary-totals">
-        {[['ราคารวม (ประมาณ)', formatPrice(totals)], ['ทั้งหมด', `${totals.count} ครั้ง`], ['Tickets', `🎫 ${totals.ticket}`], ['Coupons', `🎟️ ${totals.coupon}`]].map(([label, value]) => (
+        {[['ราคารวม (ประมาณ)', formatPrice(totals)], ['ทั้งหมด', `${totals.count} ครั้ง`]].map(([label, value]) => (
           <div key={label} className="oc9-total-item">
             <span className="oc9-total-label">{label}</span>
             <span className="oc9-total-value">{value}</span>
+          </div>
+        ))}
+        {getPassTotals(entries).map(p => (
+          <div key={p.cost} className="oc9-total-item">
+            <span className="oc9-total-label">{p.label}</span>
+            <span className="oc9-total-value">{p.emoji} {p.count} ใบ</span>
+            <span className="oc9-day-cost">{formatPrice(p)}</span>
+            <span className="oc9-total-label">จาก {p.activityNames.join(' + ')}</span>
           </div>
         ))}
       </div>
