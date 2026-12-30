@@ -24,8 +24,7 @@ export const activities = config.activities.map(withReadableColor);
 export const getMemberById = (id) => members.find(m => m.id === id);
 export const getActivityById = (id) => activities.find(a => a.id === id);
 
-// Member photos are shared with the On Cloud 9 planner
-export const getMemberImageUrl = (name) => `/images/oncloud9/${name.toLowerCase()}.webp`;
+export const getMemberImageUrl = (name) => `/images/childrensday2027/members/${name.toLowerCase()}.webp`;
 
 export const getSlotMembers = (actId, date, round) => schedule[actId]?.[date]?.[round] || [];
 
