@@ -1,6 +1,9 @@
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 
+// Temporarily hidden on every page; set to true to bring the dropdown back
+const SHOW_SWITCHER = false;
+
 const DEFAULT_PROJECTS = [
   { label: '2Shot BNK48 Planner', path: '/', icon: 'B', color: '#FF6B9D' },
   { label: '2Shot Shock Me Girls', path: '/2shot_smg', icon: 'S', color: '#e91e63' },
@@ -31,7 +34,7 @@ export default function ProjectSwitcher({ projects = DEFAULT_PROJECTS }) {
     if (path !== currentPath) navigate(path);
   };
 
-  if (!current) return null;
+  if (!SHOW_SWITCHER || !current) return null;
 
   return (
     <div className="ps-wrapper" ref={ref}>
