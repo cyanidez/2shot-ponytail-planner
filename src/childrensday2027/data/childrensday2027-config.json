@@ -1,0 +1,224 @@
+{
+  "eventName": "บ.อ.ค. สัปดาห์วิชาการ",
+  "eventSubtitle": "BNK48 Children's Day Event",
+  "location": "1st Fl. Royal Park Plaza, Paradise Park",
+  "eventDates": ["2027-01-08","2027-01-09","2027-01-10"],
+  "rounds": [
+    {"round":1,"start":"11:00","end":"12:00","close":"11:45"},
+    {"round":2,"start":"12:00","end":"13:00","close":"12:45"},
+    {"round":3,"start":"13:00","end":"14:00","close":"13:45"},
+    {"round":4,"start":"14:00","end":"15:00","close":"14:45"},
+    {"round":5,"start":"15:00","end":"16:00","close":"15:45"},
+    {"round":6,"start":"16:00","end":"17:00","close":"16:45"},
+    {"round":7,"start":"17:00","end":"18:00","close":"17:45"},
+    {"round":8,"start":"18:00","end":"19:00","close":"18:45"}
+  ],
+  "members": [
+    {"id":"b3_fame","name":"Fame","color":"#FF1744","generation":3},
+    {"id":"b3_hoop","name":"Hoop","color":"#FF6D00","generation":3},
+    {"id":"b3_monet","name":"Monet","color":"#FF8FB1","generation":3},
+    {"id":"b3_pancake","name":"Pancake","color":"#FFD600","generation":3},
+    {"id":"b3_yoghurt","name":"Yoghurt","color":"#76FF03","generation":3},
+    {"id":"b4_berry","name":"Berry","color":"#F50057","generation":4},
+    {"id":"b4_emmy","name":"Emmy","color":"#2196F3","generation":4},
+    {"id":"b4_janry","name":"Janry","color":"#FF9800","generation":4},
+    {"id":"b4_l","name":"L","color":"#D500F9","generation":4},
+    {"id":"b4_marine","name":"Marine","color":"#E91E63","generation":4},
+    {"id":"b4_micha","name":"Micha","color":"#A1887F","generation":4},
+    {"id":"b4_palmmy","name":"Palmmy","color":"#00E676","generation":4},
+    {"id":"b4_patt","name":"Patt","color":"#EC407A","generation":4},
+    {"id":"b4_sindy","name":"Sindy","color":"#26A69A","generation":4},
+    {"id":"b4_wawa","name":"Wawa","color":"#D4E157","generation":4},
+    {"id":"b5_arlee","name":"Arlee","color":"#FF6E40","generation":5},
+    {"id":"b5_galeya","name":"Galeya","color":"#FF5722","generation":5},
+    {"id":"b5_jew","name":"Jew","color":"#C6FF00","generation":5},
+    {"id":"b5_khaimook","name":"Khaimook","color":"#FFAB40","generation":5},
+    {"id":"b5_mayji","name":"Mayji","color":"#FF80AB","generation":5},
+    {"id":"b5_nall","name":"Nall","color":"#18FFFF","generation":5},
+    {"id":"b5_nammonn","name":"Nammonn","color":"#EA80FC","generation":5},
+    {"id":"b5_neen","name":"Neen","color":"#FFD180","generation":5},
+    {"id":"b5_niya","name":"Niya","color":"#AB47BC","generation":5},
+    {"id":"b5_proud","name":"Proud","color":"#F48FB1","generation":5},
+    {"id":"b5_saonoi","name":"Saonoi","color":"#B9F6CA","generation":5},
+    {"id":"b6_blythe","name":"Blythe","color":"#FFD93D","generation":6},
+    {"id":"b6_cartoon","name":"Cartoon","color":"#4CAF50","generation":6},
+    {"id":"b6_grape","name":"Grape","color":"#00BCD4","generation":6},
+    {"id":"b6_inkcha","name":"Inkcha","color":"#8BC34A","generation":6},
+    {"id":"b6_khowjow","name":"Khowjow","color":"#009688","generation":6},
+    {"id":"b6_luksorn","name":"Luksorn","color":"#00E5FF","generation":6},
+    {"id":"b6_mail","name":"Mail","color":"#F44336","generation":6},
+    {"id":"b6_mint","name":"Mint","color":"#78909C","generation":6},
+    {"id":"b6_mirin","name":"Mirin","color":"#FF6B9D","generation":6},
+    {"id":"b6_praew","name":"Praew","color":"#66BB6A","generation":6},
+    {"id":"b6_rose","name":"Rose","color":"#9575CD","generation":6}
+  ],
+  "activities": [
+    {"id":"merchandise","name":"สหกรณ์โรงเรียน","emoji":"🛍️","cost":null,"color":"#FF6B9D","nameEn":"Official Merchandise"},
+    {"id":"hachi_cha","name":"วิชาชงชา","emoji":"🍵","cost":null,"color":"#66BB6A","nameEn":"Hachi Cha"},
+    {"id":"bottle_physics","name":"วิชาฟิสิกส์ขวดกลิ้ง","emoji":"🧪","cost":"ticket","color":"#40C4FF"},
+    {"id":"time_101","name":"วิชากาลเวลา101","emoji":"⏰","cost":"ticket","color":"#FFD600"},
+    {"id":"basic_flight","name":"วิชาการบินเบื้องต้น","emoji":"✈️","cost":"coupon","color":"#FF9800"}
+  ],
+  "schedule": {
+    "merchandise": {
+      "2027-01-08": {
+        "1": ["b4_marine","b3_pancake","b5_jew"],
+        "2": ["b6_cartoon","b3_monet","b6_mail"],
+        "3": ["b5_niya","b6_luksorn","b5_neen"],
+        "4": ["b5_mayji","b3_monet","b4_palmmy"],
+        "5": ["b6_grape","b6_rose","b5_khaimook"],
+        "6": ["b3_hoop","b6_praew","b3_fame"],
+        "7": ["b5_galeya","b5_neen","b5_nall"],
+        "8": ["b6_blythe","b5_arlee","b4_sindy"]
+      },
+      "2027-01-09": {
+        "1": ["b5_saonoi","b6_mint","b4_emmy"],
+        "2": ["b5_nall","b6_mail","b4_patt"],
+        "3": ["b4_micha","b4_sindy","b5_niya"],
+        "4": ["b5_neen","b5_proud","b3_hoop"],
+        "5": ["b6_inkcha","b6_praew","b6_rose"],
+        "6": ["b5_nammonn","b3_yoghurt","b4_berry"],
+        "7": ["b4_wawa","b4_janry","b3_fame"],
+        "8": ["b6_cartoon","b5_jew","b6_khowjow"]
+      },
+      "2027-01-10": {
+        "1": ["b4_wawa","b4_palmmy","b4_l"],
+        "2": ["b4_emmy","b6_luksorn","b5_mayji"],
+        "3": ["b5_khaimook","b6_mint","b4_janry"],
+        "4": ["b5_proud","b4_berry","b5_arlee"],
+        "5": ["b3_yoghurt","b6_blythe","b5_nammonn"],
+        "6": ["b6_khowjow","b4_marine","b4_patt"],
+        "7": ["b5_galeya","b4_micha","b6_mirin"],
+        "8": ["b6_grape","b5_saonoi","b6_inkcha"]
+      }
+    },
+    "hachi_cha": {
+      "2027-01-08": {
+        "1": ["b6_praew","b6_grape","b6_cartoon"],
+        "2": ["b6_luksorn","b4_marine","b5_mayji"],
+        "3": ["b4_l","b5_khaimook","b4_patt"],
+        "4": ["b5_nall","b5_jew","b6_rose"],
+        "5": ["b5_neen","b4_janry","b3_yoghurt"],
+        "6": ["b3_pancake","b4_l","b5_proud"],
+        "7": ["b6_cartoon","b4_micha","b6_mint"],
+        "8": ["b3_monet","b4_wawa","b3_fame"]
+      },
+      "2027-01-09": {
+        "1": ["b5_proud","b5_niya","b3_fame"],
+        "2": ["b6_blythe","b4_marine","b5_arlee"],
+        "3": ["b6_mint","b5_saonoi","b6_inkcha"],
+        "4": ["b3_yoghurt","b4_janry","b6_luksorn"],
+        "5": ["b6_grape","b5_nammonn","b6_mirin"],
+        "6": ["b5_jew","b5_saonoi","b3_hoop"],
+        "7": ["b6_rose","b5_nall","b6_inkcha"],
+        "8": ["b4_emmy","b4_berry","b5_khaimook"]
+      },
+      "2027-01-10": {
+        "1": ["b6_khowjow","b4_berry","b5_galeya"],
+        "2": ["b6_praew","b6_mirin","b6_grape"],
+        "3": ["b4_l","b4_emmy","b5_arlee"],
+        "4": ["b4_marine","b5_saonoi","b5_jew"],
+        "5": ["b4_janry","b5_niya","b4_micha"],
+        "6": ["b6_mail","b6_blythe","b6_luksorn"],
+        "7": ["b4_palmmy","b4_sindy","b5_mayji"],
+        "8": ["b5_nammonn","b4_patt","b4_wawa"]
+      }
+    },
+    "bottle_physics": {
+      "2027-01-08": {
+        "1": ["b3_monet","b5_khaimook"],
+        "2": ["b5_proud","b3_pancake"],
+        "3": ["b5_mayji","b6_praew"],
+        "4": ["b4_sindy","b4_marine"],
+        "5": ["b5_nall","b4_micha"],
+        "6": ["b6_mail","b5_neen"],
+        "7": ["b4_patt","b5_niya"],
+        "8": ["b6_rose","b3_hoop"]
+      },
+      "2027-01-09": {
+        "1": ["b4_sindy","b5_arlee"],
+        "2": ["b4_wawa","b4_micha"],
+        "3": ["b5_nammonn","b4_emmy"],
+        "4": ["b3_fame","b5_galeya"],
+        "5": ["b3_yoghurt","b5_nall"],
+        "6": ["b6_mint","b4_janry"],
+        "7": ["b5_saonoi","b4_l"],
+        "8": ["b5_mayji","b6_inkcha"]
+      },
+      "2027-01-10": {
+        "1": ["b6_cartoon","b6_luksorn"],
+        "2": ["b6_khowjow","b5_galeya"],
+        "3": ["b6_blythe","b5_jew"],
+        "4": ["b6_mirin","b6_mint"],
+        "5": ["b4_palmmy","b4_sindy"],
+        "6": ["b6_grape","b5_nammonn"],
+        "7": ["b5_niya","b5_khaimook"],
+        "8": ["b6_mail","b4_berry"]
+      }
+    },
+    "time_101": {
+      "2027-01-08": {
+        "1": ["b5_neen","b6_mail"],
+        "2": ["b5_khaimook","b4_l"],
+        "3": ["b3_hoop","b6_blythe"],
+        "4": ["b6_cartoon","b3_yoghurt"],
+        "5": ["b6_mirin","b4_patt"],
+        "6": ["b4_palmmy","b5_arlee"],
+        "7": ["b6_rose","b3_monet"],
+        "8": ["b6_luksorn","b3_pancake"]
+      },
+      "2027-01-09": {
+        "1": ["b4_micha","b6_inkcha"],
+        "2": ["b5_niya","b5_galeya"],
+        "3": ["b6_rose","b4_marine"],
+        "4": ["b5_nall","b4_l"],
+        "5": ["b3_hoop","b5_saonoi"],
+        "6": ["b3_fame","b6_khowjow"],
+        "7": ["b6_grape","b4_emmy"],
+        "8": ["b4_wawa","b6_praew"]
+      },
+      "2027-01-10": {
+        "1": ["b5_mayji","b4_janry"],
+        "2": ["b4_palmmy","b4_sindy"],
+        "3": ["b4_wawa","b6_cartoon"],
+        "4": ["b6_khowjow","b5_nammonn"],
+        "5": ["b6_inkcha","b6_praew"],
+        "6": ["b6_mint","b4_berry"],
+        "7": ["b3_yoghurt","b5_jew"],
+        "8": ["b5_proud","b6_mirin"]
+      }
+    },
+    "basic_flight": {
+      "2027-01-08": {
+        "1": ["b4_patt","b3_hoop"],
+        "2": ["b5_jew","b5_niya"],
+        "3": ["b6_grape","b4_janry"],
+        "4": ["b3_pancake","b5_proud"],
+        "5": ["b3_monet","b3_fame"],
+        "6": ["b5_galeya","b6_blythe"],
+        "7": ["b4_palmmy","b4_wawa"],
+        "8": ["b5_neen","b4_emmy"]
+      },
+      "2027-01-09": {
+        "1": ["b6_rose","b6_blythe"],
+        "2": ["b5_proud","b3_fame"],
+        "3": ["b3_hoop","b5_arlee"],
+        "4": ["b6_khowjow","b5_nammonn"],
+        "5": ["b4_berry","b5_khaimook"],
+        "6": ["b5_nall","b4_sindy"],
+        "7": ["b6_mail","b6_luksorn"],
+        "8": ["b6_mint","b6_mirin"]
+      },
+      "2027-01-10": {
+        "1": ["b6_mirin","b5_arlee"],
+        "2": ["b4_berry","b5_saonoi"],
+        "3": ["b6_praew","b4_micha"],
+        "4": ["b6_inkcha","b4_patt"],
+        "5": ["b5_mayji","b6_cartoon"],
+        "6": ["b3_yoghurt","b5_galeya"],
+        "7": ["b6_khowjow","b4_l"],
+        "8": ["b4_emmy","b4_marine"]
+      }
+    }
+  }
+}

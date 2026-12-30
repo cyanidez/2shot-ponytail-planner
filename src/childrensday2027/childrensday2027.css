@@ -1,0 +1,26 @@
+/* Children's Day 2027: reuses the oc9-* styles, with only the differences here */
+
+.cd27-app .oc9-header { background: linear-gradient(135deg, #4a2a6b 0%, #0a4a42 100%); }
+.cd27-app .oc9-logo-badge { background: linear-gradient(135deg, #d48fd0, #7c3aed); }
+.cd27-app .oc9-activity-block { border-top: 3px solid var(--act-color); }
+.cd27-app .oc9-activity-title { flex-wrap: wrap; }
+.cd27-app .oc9-ticket-badge { white-space: nowrap; }
+.cd27-app .oc9-slot-cell { padding-left: 10px !important; }
+.cd27-app .oc9-act-filter-label { max-width: 90px; }
+.cd27-app .oc9-tl-act-name { white-space: normal; }
+.cd27-app .oc9-tl-member { padding: 6px 5px; }
+.cd27-app .oc9-footer { color: #8888b0; }
+
+.cd27-round { display: block; font-size: 12px; font-weight: 700; color: #f0f0ff; }
+.cd27-time { display: block; font-size: 10px; font-weight: 400; color: #9898c0; }
+
+.cd27-notice {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #ffb4b4;
+  background: #ff444414;
+  border: 1px solid #ff444430;
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+}
