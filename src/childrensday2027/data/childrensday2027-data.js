@@ -58,10 +58,8 @@ export const formatPrice = ({ price, priceFrom }) => `฿${price.toLocaleString(
 
 export const PRICE_NOTES = [
   'ราคารวมเป็นการประมาณขั้นต่ำ เครื่องหมาย + คือราคาเริ่มต้น จ่ายจริงอาจสูงกว่านี้',
-  ...activities.map(a => {
-    if (a.cost === 'coupon') return `${a.name}: ไม่คิดเงินเพิ่ม ใช้คูปองจาก Merchandise`;
-    return `${a.name}: ${a.priceFrom ? 'เริ่มต้น ' : ''}${a.price} บาท/ครั้ง`;
-  }),
+  ...activities.map(a =>
+    `${a.name}: ${a.priceFrom ? 'เริ่มต้น ' : ''}${a.price} บาท/ครั้ง${a.cost === 'coupon' ? ' (ใช้คูปองจาก Merchandise)' : ''}`),
 ];
 
 // plan key: activityId|date|round|memberId

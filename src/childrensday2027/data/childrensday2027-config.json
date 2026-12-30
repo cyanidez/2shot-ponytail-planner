@@ -57,7 +57,7 @@
     {"id":"hachi_cha","name":"วิชาชงชา","emoji":"🍵","cost":null,"price":145,"priceFrom":true,"color":"#66BB6A","nameEn":"Hachi Cha"},
     {"id":"bottle_physics","name":"วิชาฟิสิกส์ขวดกลิ้ง","emoji":"🧪","cost":"ticket","price":250,"color":"#40C4FF"},
     {"id":"time_101","name":"วิชากาลเวลา101","emoji":"⏰","cost":"ticket","price":250,"color":"#FFD600"},
-    {"id":"basic_flight","name":"วิชาการบินเบื้องต้น","emoji":"✈️","cost":"coupon","price":0,"color":"#FF9800"}
+    {"id":"basic_flight","name":"วิชาการบินเบื้องต้น","emoji":"✈️","cost":"coupon","price":250,"color":"#FF9800"}
   ],
   "schedule": {
     "merchandise": {
