@@ -697,8 +697,12 @@ function SummaryView({ entries, totals }) {
 
   const byMember = members
     .map(member => {
-      const items = entries.filter(e => e.member === member);
-      return { member, items, ...getTotals(items) };
+      const own = entries.filter(e => e.member === member);
+      // One item per activity, adding up every round
+      const items = activities
+        .map(activity => ({ activity, count: getTotals(own.filter(e => e.activity === activity)).count }))
+        .filter(item => item.count > 0);
+      return { member, items, ...getTotals(own) };
     })
     .filter(m => m.count > 0)
     .sort((a, b) => b.count - a.count);
@@ -779,35 +783,20 @@ function SummaryView({ entries, totals }) {
 
       <div className="oc9-summary-day">
         <div className="oc9-summary-day-header"><span>สรุปต่อเมมเบอร์</span></div>
-        {byMember.map(({ member, items, count, ticket, coupon, price, priceFrom }) => (
-          <div key={member.id} className="oc9-mb-row" style={{ '--mc': member.color }}>
-            <div className="oc9-mb-row-header">
-              <div className="oc9-mb-row-left">
-                <div className="oc9-ms-photo"><MemberAvatar member={member} /></div>
+        {byMember.map(({ member, items, price, priceFrom }) => (
+          <div key={member.id} className="oc9-mb-row oc9-mb-row-header">
+            <div className="oc9-mb-row-left">
+              <div className="oc9-ms-photo"><MemberAvatar member={member} /></div>
+              <div>
                 <div className="oc9-mb-name" style={{ color: member.color }}>{member.name}</div>
-              </div>
-              <div className="oc9-mb-row-right">
-                <span className="oc9-mb-group">🎫 {ticket} · 🎟️ {coupon}</span>
-                <span className="oc9-mb-tickets">×{count}</span>
-                <span className="oc9-mb-cost">{formatPrice({ price, priceFrom })}</span>
+                <div className="cd27-mb-acts">
+                  {items.map(({ activity, count }) => (
+                    <span key={activity.id}>{activity.emoji} {activity.name} ×{count}</span>
+                  ))}
+                </div>
               </div>
             </div>
-            <ul className="cd27-mb-items">
-              {items.map(e => (
-                <li key={e.key} style={{ '--act-color': e.activity.color }}>
-                  <div>
-                    <div className="cd27-mb-act">{e.activity.emoji} {e.activity.name}</div>
-                    <div className="cd27-time">
-                      {getDayName(e.date)} {formatShortDate(e.date)} · รอบ {e.round.round} · {formatRoundTime(e.round)}
-                    </div>
-                  </div>
-                  <div className="cd27-mb-price">
-                    <div>{formatPrice(getTotals([e]))}</div>
-                    <div className="cd27-time">{formatPrice(e.activity)} × {e.count}</div>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <span className="oc9-mb-cost">{formatPrice({ price, priceFrom })}</span>
           </div>
         ))}
       </div>
