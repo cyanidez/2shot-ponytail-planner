@@ -43,6 +43,21 @@
 .cd27-price-note strong { color: var(--cd-text); }
 .cd27-price-note ul { padding-left: 18px; }
 
+.cd27-app .oc9-mb-row-header { cursor: default; background: none; }
+.cd27-mb-items { list-style: none; padding: 0 14px 12px; display: flex; flex-direction: column; gap: 4px; }
+.cd27-mb-items li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  background: var(--cd-subtle);
+  border-left: 3px solid var(--act-color);
+  border-radius: 8px;
+}
+.cd27-mb-act { font-size: 12px; font-weight: 600; color: var(--act-color); }
+.cd27-mb-price { text-align: right; font-size: 12px; font-weight: 600; white-space: nowrap; }
+
 /* ── Light theme ── */
 .cd27-app {
   --cd-page: #f8f4fc;
