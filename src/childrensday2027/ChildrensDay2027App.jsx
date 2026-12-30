@@ -640,7 +640,43 @@ const groupByDateAndRound = (entries) => eventDates
   }))
   .filter(g => g.rounds.length > 0);
 
-function renderSummaryImage(entries, totals) {
+// One row per member: activities merged across rounds, plus the member's total
+const groupByMember = (entries) => members
+  .map(member => {
+    const own = entries.filter(e => e.member === member);
+    const items = activities
+      .map(activity => ({ activity, count: getTotals(own.filter(e => e.activity === activity)).count }))
+      .filter(item => item.count > 0);
+    return { member, items, ...getTotals(own) };
+  })
+  .filter(m => m.count > 0)
+  .sort((a, b) => b.count - a.count);
+
+const buildPlanLines = (entries) => groupByDateAndRound(entries).flatMap(day => [
+  { text: `${getDayName(day.date)}  ${formatShortDate(day.date)}  ·  ${formatPrice(getTotals(day.rounds.flatMap(g => g.entries)))}`, size: 15, bold: true, color: getDateColor(day.date), gap: 12 },
+  ...day.rounds.flatMap(({ round, entries: items }) => [
+    { text: `รอบ ${round.round}  ${formatRoundTime(round)}`, size: 11, color: '#665d7a', x: 10, gap: 4 },
+    ...items.map(e => ({
+      text: `${e.activity.emoji} ${e.activity.name} — ${e.member.name} ×${e.count}`, size: 13, color: '#2b2140', x: 20,
+    })),
+  ]),
+]);
+
+const buildMemberLines = (entries) => groupByMember(entries).flatMap(({ member, items, ...totals }) => [
+  { text: member.name, right: formatPrice(totals), size: 15, bold: true, color: member.color, gap: 10 },
+  ...items.map(({ activity, count }) => ({
+    text: `${activity.emoji} ${activity.name} ×${count}`, size: 13, color: '#2b2140', x: 10,
+  })),
+]);
+
+// Canvas does not wait for web fonts, so load Kanit first; give up after 3s and use a fallback font
+const loadImageFonts = () => Promise.race([
+  Promise.all([400, 700].map(weight => document.fonts.load(`${weight} 16px Kanit`, 'กA฿'))).catch(() => {}),
+  new Promise(resolve => setTimeout(resolve, 3000)),
+]);
+
+function renderSummaryImage(entries, bodyLines) {
+  const totals = getTotals(entries);
   const lines = [
     { text: eventName, size: 20, bold: true, color: '#2b2140' },
     { text: `${eventSubtitle} · Jan 8 – 10, 2027`, size: 12, color: '#665d7a' },
@@ -648,17 +684,8 @@ function renderSummaryImage(entries, totals) {
     ...getPassTotals(entries).map(p => ({
       text: `${p.emoji} ${p.label} ${p.count} ใบ · ${formatPrice(p)}  (${p.activityNames.join(' + ')})`, size: 11, color: '#2b2140',
     })),
+    ...bodyLines,
   ];
-  groupByDateAndRound(entries).forEach(day => {
-    lines.push({ text: `${getDayName(day.date)}  ${formatShortDate(day.date)}  ·  ${formatPrice(getTotals(day.rounds.flatMap(g => g.entries)))}`, size: 15, bold: true, color: getDateColor(day.date), gap: 12 });
-    day.rounds.forEach(({ round, entries: items }) => {
-      lines.push({ text: `รอบ ${round.round}  ${formatRoundTime(round)}`, size: 11, color: '#665d7a', x: 10, gap: 4 });
-      items.forEach(e => lines.push({
-        text: `${e.activity.emoji} ${e.activity.name} — ${e.member.name} ×${e.count}`, size: 13, color: '#2b2140', x: 20,
-      }));
-    });
-  });
-
   PRICE_NOTES.forEach((note, i) => lines.push({ text: `* ${note}`, size: 10, color: '#665d7a', gap: i === 0 ? 14 : 0 }));
 
   const scale = 2;
@@ -678,12 +705,16 @@ function renderSummaryImage(entries, totals) {
     ctx.font = `${l.bold ? 700 : 400} ${l.size}px Kanit, 'Noto Sans Thai', sans-serif`;
     ctx.fillStyle = l.color;
     ctx.fillText(l.text, pad + (l.x || 0), y - 6, width - pad * 2 - (l.x || 0));
+    if (l.right) {
+      ctx.fillStyle = '#0b6b45';
+      ctx.fillText(l.right, width - pad - ctx.measureText(l.right).width, y - 6);
+    }
   });
   return canvas.toDataURL('image/png');
 }
 
 function SummaryView({ entries, totals }) {
-  const [imageUrl, setImageUrl] = useState(null);
+  const [image, setImage] = useState(null); // { title, fileName, url }
 
   if (entries.length === 0) {
     return (
@@ -695,34 +726,29 @@ function SummaryView({ entries, totals }) {
     );
   }
 
-  const byMember = members
-    .map(member => {
-      const own = entries.filter(e => e.member === member);
-      // One item per activity, adding up every round
-      const items = activities
-        .map(activity => ({ activity, count: getTotals(own.filter(e => e.activity === activity)).count }))
-        .filter(item => item.count > 0);
-      return { member, items, ...getTotals(own) };
-    })
-    .filter(m => m.count > 0)
-    .sort((a, b) => b.count - a.count);
+  const openImage = async (title, fileName, bodyLines) => {
+    await loadImageFonts();
+    setImage({ title, fileName, url: renderSummaryImage(entries, bodyLines) });
+  };
+  const openPlanImage = () => openImage('สรุปแผน', 'childrensday2027-plan.png', buildPlanLines(entries));
+  const openMemberImage = () => openImage('สรุปต่อเมมเบอร์', 'childrensday2027-members.png', buildMemberLines(entries));
 
   return (
     <div className="oc9-summary">
-      <button className="oc9-download-btn" onClick={() => setImageUrl(renderSummaryImage(entries, totals))}>
+      <button className="oc9-download-btn" onClick={openPlanImage}>
         📥 บันทึกสรุปแผนเป็นรูป
       </button>
 
-      {imageUrl && (
-        <div className="oc9-overlay" onClick={() => setImageUrl(null)}>
+      {image && (
+        <div className="oc9-overlay" onClick={() => setImage(null)}>
           <div className="oc9-modal" onClick={e => e.stopPropagation()}>
             <div className="oc9-modal-header">
-              <span>สรุปแผน</span>
-              <button className="oc9-modal-close" aria-label="ปิด" onClick={() => setImageUrl(null)}>×</button>
+              <span>{image.title}</span>
+              <button className="oc9-modal-close" aria-label="ปิด" onClick={() => setImage(null)}>×</button>
             </div>
-            <img src={imageUrl} alt="สรุปแผน" style={{ width: '100%', display: 'block' }} />
+            <img src={image.url} alt={image.title} style={{ width: '100%', display: 'block' }} />
             <div className="oc9-modal-footer">
-              <a className="oc9-btn-confirm" style={{ textAlign: 'center', textDecoration: 'none' }} href={imageUrl} download="childrensday2027-plan.png">
+              <a className="oc9-btn-confirm" style={{ textAlign: 'center', textDecoration: 'none' }} href={image.url} download={image.fileName}>
                 ดาวน์โหลด
               </a>
             </div>
@@ -782,8 +808,11 @@ function SummaryView({ entries, totals }) {
       ))}
 
       <div className="oc9-summary-day">
-        <div className="oc9-summary-day-header"><span>สรุปต่อเมมเบอร์</span></div>
-        {byMember.map(({ member, items, price, priceFrom }) => (
+        <div className="oc9-summary-day-header">
+          <span>สรุปต่อเมมเบอร์</span>
+          <button className="cd27-save-btn" onClick={openMemberImage}>📥 บันทึกเป็นรูป</button>
+        </div>
+        {groupByMember(entries).map(({ member, items, price, priceFrom }) => (
           <div key={member.id} className="oc9-mb-row oc9-mb-row-header">
             <div className="oc9-mb-row-left">
               <div className="oc9-ms-photo"><MemberAvatar member={member} /></div>

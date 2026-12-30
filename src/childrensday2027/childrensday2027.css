@@ -47,6 +47,19 @@
 .cd27-mb-acts { display: flex; flex-wrap: wrap; gap: 0 12px; font-size: 12px; color: var(--cd-text); }
 .cd27-mb-acts span { white-space: nowrap; }
 
+.cd27-save-btn {
+  padding: 6px 12px;
+  background: #fff;
+  border: 1px solid var(--cd-accent);
+  border-radius: 8px;
+  color: var(--cd-accent);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cd27-save-btn:hover { background: var(--cd-accent-bg); }
+
 /* ── Light theme ── */
 .cd27-app {
   --cd-page: #f8f4fc;
