@@ -30,7 +30,7 @@ export default function ChildrensDay2027App() {
 
   useEffect(() => {
     const previous = document.title;
-    document.title = `${eventName} | ${eventSubtitle}`;
+    document.title = 'Planner BNK48 Childrens Day 2027';
     return () => { document.title = previous; };
   }, []);
   useEffect(() => { localStorage.setItem(PLAN_KEY, JSON.stringify(plan)); }, [plan]);
