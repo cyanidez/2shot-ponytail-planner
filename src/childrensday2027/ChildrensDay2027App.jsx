@@ -65,7 +65,7 @@ export default function ChildrensDay2027App() {
       <header className="oc9-header">
         <div className="oc9-header-inner">
           <div className="oc9-logo">
-            <span className="oc9-logo-badge">🎒</span>
+            <img className="cd27-logo" src="/images/childrensday2027/logo.webp" alt="" width="480" height="408" />
             <div>
               <div className="oc9-event-name">{eventName}</div>
               <div className="oc9-event-sub">{eventSubtitle} · Jan 8 – 10, 2027 · {location}</div>

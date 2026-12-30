@@ -1,6 +1,13 @@
 /* Children's Day 2027: reuses the oc9-* layout, with a light theme on top */
 
-.cd27-app .oc9-logo-badge { background: linear-gradient(135deg, #d48fd0, #7c3aed); }
+.cd27-logo {
+  width: auto;
+  height: 72px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 8px #5b2a8633;
+}
 .cd27-app .oc9-activity-block { border-top: 3px solid var(--act-color); }
 .cd27-app .oc9-activity-title { flex-wrap: wrap; }
 .cd27-app .oc9-ticket-badge { white-space: nowrap; }
